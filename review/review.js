@@ -26,7 +26,7 @@ const IMPROVABLE = new Set(["excellent", "good", "inaccuracy", "mistake", "miss"
 const KEY_MOMENTS = new Set(["brilliant", "great", "mistake", "miss", "blunder"]);
 const STARTING_PIECES = { p: 8, n: 2, b: 2, r: 2, q: 1 };
 const MATERIAL_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
-const BEST_MOVE_COLOR = CLASSIFICATIONS.best.color;
+const BEST_MOVE_COLOR = "#a3d139";
 
 const state = {
   game: null,

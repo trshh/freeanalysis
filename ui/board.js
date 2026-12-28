@@ -1,11 +1,10 @@
 import { Chess } from "../vendor/chess.js/chess.js";
+import { arrowShape } from "./arrow.js";
 import { classificationIcon, h, pieceImage, svg } from "./dom.js";
 
 const FILES = "abcdefgh";
 const PROMOTION_PIECES = ["q", "n", "r", "b"];
 const SELECTION_TINT = "var(--highlight, #f5f682)";
-const ARROW_HEAD = 0.36;
-const ARROW_WIDTH = 0.17;
 
 function parsePlacement(fen) {
   const pieces = new Map();
@@ -156,27 +155,8 @@ export class Board {
 
   #renderArrow() {
     const { arrow } = this.#position;
-    if (!arrow) {
-      this.#arrows.replaceChildren();
-      return;
-    }
-    const from = this.#coordinates(arrow.from);
-    const to = this.#coordinates(arrow.to);
-    const length = Math.hypot(to.x - from.x, to.y - from.y);
-    const angle = (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-    const neck = length - ARROW_HEAD;
-    const half = ARROW_WIDTH / 2;
-    const points = [[0.3, -half], [neck, -half], [neck, -ARROW_HEAD / 2 - 0.03], [length, 0], [neck, ARROW_HEAD / 2 + 0.03], [neck, half], [0.3, half]];
-    this.#arrows.replaceChildren(
-      svg("polygon", {
-        points: points.map((point) => point.join(",")).join(" "),
-        fill: arrow.color,
-        stroke: arrow.color,
-        "stroke-width": 0.06,
-        "stroke-linejoin": "round",
-        transform: `translate(${from.x + 0.5} ${from.y + 0.5}) rotate(${angle})`,
-      }),
-    );
+    const shapes = arrow ? [arrowShape(this.#coordinates(arrow.from), this.#coordinates(arrow.to), arrow.color)] : [];
+    this.#arrows.replaceChildren(...shapes);
   }
 
   #legalMoves(square) {
