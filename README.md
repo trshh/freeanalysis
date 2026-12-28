@@ -1,73 +1,106 @@
 <div align="center">
 
-<p><img src=".github/free-analysis-button.png" width="560" alt="The Free Analysis button below Game Review on Chess.com, circled in red"></p>
+<p><img src="assets/logo.svg" width="80" alt="FreeAnalysis logo"></p>
 
-<p><img src="assets/logo.svg" width="88" alt="FreeAnalysis logo"></p>
+<h1>You blundered. Find out where.</h1>
 
-# FreeAnalysis
+<p><b>FreeAnalysis adds a free game review to Chess.com.</b><br>
+Every move rated. Every mistake explained. No subscription.</p>
 
-**Free game review for your Chess.com games.**
+<p><a href="https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip"><img src=".github/download.png" width="250" alt="Download for free"></a></p>
 
-No ads. No account. No limits. Just one click after your game.
-
-[**⬇ Download**](https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip) · [Install](#install) · [FAQ](#faq)
-
-<img src=".github/review-demo.gif" width="860" alt="FreeAnalysis stepping through Morphy's Opera Game and marking the queen sacrifice as brilliant">
+<p><img src=".github/review-demo.gif" width="860" alt="FreeAnalysis stepping through a game and marking a queen sacrifice as brilliant"></p>
 
 </div>
 
-## Install
+## It's one button
 
-1. [**Download the ZIP**](https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip) and unzip it.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the unzipped folder.
+Finish a game. Click **Free Analysis**. Watch the evidence pile up.
 
-Done. Works in Chrome, Edge and other Chromium browsers.
+<p align="center"><img src=".github/free-analysis-button.png" width="520" alt="The Free Analysis button right below Game Review on Chess.com, circled in red"></p>
 
-## Use
+## It tells you what your opponent won't
 
-1. Finish a game on Chess.com.
-2. Click the blue **Free Analysis** button.
+| | | |
+|:-:|:--|:--|
+| <img src="assets/classifications/brilliant.svg" width="30" alt=""> | **Brilliant** | *"A sacrifice that pays off."* Screenshot it. Send it to everyone. |
+| <img src="assets/classifications/great.svg" width="30" alt=""> | **Great** | *"The only move that really works here."* And you found it. |
+| <img src="assets/classifications/miss.svg" width="30" alt=""> | **Miss** | They handed you the game. You handed it back. |
+| <img src="assets/classifications/mistake.svg" width="30" alt=""> | **Mistake** | *"This costs 16% of your winning chances."* Ouch, but useful. |
+| <img src="assets/classifications/blunder.svg" width="30" alt=""> | **Blunder** | *"This allows mate in 2."* We don't talk about this one. |
 
-That's it. Your review opens in a new tab.
+You also get accuracy for both players, an evaluation graph, opening names and the better move drawn on the board. Think you had something stronger? Play it out and Stockfish answers live.
 
-> Want to review an older game? Click the extension icon and enter your username, or paste a PGN.
+<p align="center"><img src=".github/review-summary.png" width="860" alt="Game summary with accuracy, evaluation graph and move ratings"></p>
 
-## What you get
+## It already looks like your board
 
-<img src=".github/review-summary.png" width="860" alt="Game summary with accuracy, evaluation graph and move counts">
+Your pieces. Your board. Your colors. FreeAnalysis picks them up from your Chess.com settings, so the review feels like the game you just played.
 
-| | |
-|---|---|
-| <img src="assets/classifications/brilliant.svg" width="28" alt=""> | **Every move rated**, from brilliant to blunder |
-| <img src="assets/classifications/best.svg" width="28" alt=""> | **The better move**, shown right on the board |
-| <img src="assets/classifications/excellent.svg" width="28" alt=""> | **Accuracy** for both players and an evaluation graph |
-| <img src="assets/classifications/book.svg" width="28" alt=""> | **Opening names** |
-| <img src="assets/classifications/great.svg" width="28" alt=""> | **Try your own ideas** with live Stockfish on the board |
-| <img src="assets/classifications/good.svg" width="28" alt=""> | **Your board and pieces**, copied from your Chess.com settings |
+## So what's the catch?
 
-## FAQ
+There isn't one. Stockfish 19 runs on **your** computer, so there are no servers to pay for and nothing to sell you.
 
-**Is it really free?**
-Yes. Stockfish runs on your own computer, so there is no server to pay for.
+- **No ads.** Not even a small one.
+- **No account.** Nothing to sign up for.
+- **No limits.** Review ten games in a row. We won't judge. Stockfish will.
+- **No tracking.** Your reviews stay in your browser.
 
-**Does it unlock Chess.com premium?**
-No. It doesn't touch Chess.com's Game Review. It is a separate analysis.
+## Install it before your next game
 
-**Can I use it during a game?**
-No. The button only appears once the game is over.
+1. [**Download the ZIP**](https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip) and unzip it somewhere you'll keep it.
+2. Open `chrome://extensions` and switch on **Developer mode**.
+3. Click **Load unpacked** and choose the unzipped folder.
 
-**What about my data?**
-There is no tracking. Your games and reviews are stored in your browser. The extension only talks to Chess.com, to load your games.
+That's it. Made for Chrome, Edge and other Chromium browsers.
 
-**Why do the ratings differ from Chess.com?**
+## Questions
+
+<details>
+<summary><b>Can I review games I've already played?</b></summary>
+<br>
+Yes. Click the extension icon and enter your username to see your latest games, or paste any PGN.
+</details>
+
+<details>
+<summary><b>Is this cheating?</b></summary>
+<br>
+No. The button only appears once your game is over. It's for learning from the last game, not for winning the current one.
+</details>
+
+<details>
+<summary><b>Does it unlock Chess.com premium?</b></summary>
+<br>
+No. It never touches Chess.com's own Game Review. This is a separate analysis with its own engine.
+</details>
+
+<details>
+<summary><b>How long does a review take?</b></summary>
+<br>
+A 56-move game took 23 seconds on a 12-thread PC. Pick Fast, Standard or Deep to trade speed for precision.
+</details>
+
+<details>
+<summary><b>Why is my rating for a move different on Chess.com?</b></summary>
+<br>
 The move ratings are our own, so they won't always match.
+</details>
 
-**Does it support Chess960 or other variants?**
-Not yet, only standard chess.
+<details>
+<summary><b>What doesn't work yet?</b></summary>
+<br>
+Chess960 and other variants. Only standard chess for now.
+</details>
 
-## Credits
+---
 
-[Stockfish.js](https://github.com/nmrugg/stockfish.js) · [chess.js](https://github.com/jhlywa/chess.js) · [Staunty](https://github.com/lichess-org/lila/tree/master/public/piece/staunty) pieces by sadsnake1 · [Figtree](https://github.com/erikdkennedy/figtree) font · openings by [lichess-org](https://github.com/lichess-org/chess-openings)
+<div align="center">
 
-Code licensed under [GPL-3.0](LICENSE). The pieces are [CC BY-NC-SA 4.0](assets/pieces/LICENSE). Not affiliated with Chess.com.
+<h3>Found the move that lost you the game?</h3>
+
+<p>Leave a ⭐ so the next person finds theirs.</p>
+
+<sub>Built on <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>, <a href="https://github.com/jhlywa/chess.js">chess.js</a>, <a href="https://github.com/lichess-org/chess-openings">lichess openings</a>, <a href="https://github.com/lichess-org/lila/tree/master/public/piece/staunty">Staunty pieces</a> by sadsnake1 and <a href="https://github.com/erikdkennedy/figtree">Figtree</a>.<br>
+Code under <a href="LICENSE">GPL-3.0</a>, pieces under <a href="assets/pieces/LICENSE">CC BY-NC-SA 4.0</a>. Not affiliated with Chess.com.</sub>
+
+</div>
