@@ -1,0 +1,70 @@
+<div align="center">
+
+<img src="assets/icons/128.png" width="96" alt="FreeAnalysis logo">
+
+# FreeAnalysis
+
+**Free game review for your Chess.com games.**
+
+No ads. No account. No limits. Just one click after your game.
+
+[**⬇ Download**](https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip) · [Install](#install) · [FAQ](#faq)
+
+<img src=".github/review-demo.gif" width="860" alt="FreeAnalysis stepping through Morphy's Opera Game and marking the queen sacrifice as brilliant">
+
+</div>
+
+## Install
+
+1. [**Download the ZIP**](https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and pick the unzipped folder.
+
+Done. Works in Chrome, Edge and other Chromium browsers.
+
+## Use
+
+1. Finish a game on Chess.com.
+2. Click the blue **Free Analysis** button.
+
+That's it. Your review opens in a new tab.
+
+> Want to review an older game? Click the extension icon and enter your username, or paste a PGN.
+
+## What you get
+
+<img src=".github/review-summary.png" width="860" alt="Game summary with accuracy, evaluation graph and move counts">
+
+| | |
+|---|---|
+| <img src="assets/classifications/brilliant.png" width="28" alt=""> | **Every move rated**, from brilliant to blunder |
+| <img src="assets/classifications/best.png" width="28" alt=""> | **The better move**, shown right on the board |
+| <img src="assets/classifications/excellent.png" width="28" alt=""> | **Accuracy** for both players and an evaluation graph |
+| <img src="assets/classifications/book.png" width="28" alt=""> | **Opening names** |
+| <img src="assets/classifications/great.png" width="28" alt=""> | **Try your own ideas** with live Stockfish on the board |
+
+## FAQ
+
+**Is it really free?**
+Yes. Stockfish runs on your own computer, so there is no server to pay for.
+
+**Does it unlock Chess.com premium?**
+No. It doesn't touch Chess.com's Game Review. It is a separate analysis.
+
+**Can I use it during a game?**
+No. The button only appears once the game is over.
+
+**What about my data?**
+There is no tracking. Your games and reviews are stored in your browser. The extension only talks to Chess.com, to load your games.
+
+**Why do the ratings differ from Chess.com?**
+The move ratings are our own, so they won't always match.
+
+**Does it support Chess960 or other variants?**
+Not yet, only standard chess.
+
+## Credits
+
+[Stockfish.js](https://github.com/nmrugg/stockfish.js) · [chess.js](https://github.com/jhlywa/chess.js) · move icons by [WintrChess](https://github.com/WintrCat/wintrchess) · pieces by Colin M. L. Burnett · openings by [lichess-org](https://github.com/lichess-org/chess-openings)
+
+Licensed under [GPL-3.0](LICENSE). Not affiliated with Chess.com.

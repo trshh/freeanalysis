@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FreeAnalysis</title>
+    <link rel="icon" href="../assets/icons/32.png">
+    <link rel="stylesheet" href="../ui/theme.css">
+    <link rel="stylesheet" href="../ui/board.css">
+    <link rel="stylesheet" href="review.css">
+    <script type="module" src="review.js"></script>
+  </head>
+  <body>
+    <main id="review" class="review" hidden>
+      <section class="stage" data-i18n-label="board">
+        <div id="player-top" class="player"></div>
+        <div id="evaluation-bar" class="evaluation-bar"><div class="evaluation-fill"></div><span></span></div>
+        <div id="board"></div>
+        <div id="player-bottom" class="player"></div>
+      </section>
+
+      <aside class="panel">
+        <header class="panel-header">
+          <a href="../start/index.html" class="brand"><img src="../assets/icons/32.png" alt="" width="22" height="22">FreeAnalysis</a>
+          <select id="preset" data-i18n-label="depth"></select>
+        </header>
+
+        <div id="progress" class="progress" role="progressbar" data-i18n-label="progress" hidden><div></div></div>
+
+        <div class="coach">
+          <img id="coach-icon" alt="" width="44" height="44">
+          <div>
+            <strong id="coach-title"></strong>
+            <p id="coach-text"></p>
+          </div>
+          <span id="coach-score" class="score"></span>
+        </div>
+        <div class="coach-actions">
+          <button id="show-best" type="button" data-i18n="showBest"></button>
+          <button id="leave-variation" type="button" data-i18n="leaveVariation"></button>
+        </div>
+
+        <div id="graph" class="graph"></div>
+
+        <nav class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="summary" aria-controls="summary" data-i18n="summary"></button>
+          <button type="button" role="tab" data-tab="moves" aria-controls="moves" data-i18n="moves"></button>
+        </nav>
+
+        <div class="panel-body">
+          <section id="summary" role="tabpanel"></section>
+          <section id="moves" role="tabpanel">
+            <div class="moves-header">
+              <div id="lines" class="lines"></div>
+              <p id="opening" class="opening"></p>
+            </div>
+            <ol id="move-list" class="move-list"></ol>
+          </section>
+        </div>
+
+        <footer class="controls">
+          <button type="button" data-action="first" data-i18n-label="goFirst"><svg viewBox="0 0 24 24"><path d="M5 4h3v16H5zM19 4v16L9 12z"/></svg></button>
+          <button type="button" data-action="previous" data-i18n-label="goPrevious"><svg viewBox="0 0 24 24"><path d="M16 4v16L6 12z"/></svg></button>
+          <button type="button" data-action="play" data-i18n-label="play"><svg viewBox="0 0 24 24"><path class="play" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+          <button type="button" data-action="next" data-i18n-label="goNext"><svg viewBox="0 0 24 24"><path d="M8 4v16l10-8z"/></svg></button>
+          <button type="button" data-action="last" data-i18n-label="goLast"><svg viewBox="0 0 24 24"><path d="M16 4h3v16h-3zM5 4v16l10-8z"/></svg></button>
+          <button type="button" data-action="flip" data-i18n-label="flip"><svg viewBox="0 0 24 24"><path d="M7 3 2 9h3.500v9h3V9H12zM17 21l5-6h-3.500V6h-3v9H12z"/></svg></button>
+        </footer>
+      </aside>
+    </main>
+
+    <div id="notice" class="notice" hidden>
+      <h1></h1>
+      <p></p>
+      <a class="primary" href="../start/index.html" data-i18n="chooseGame"></a>
+    </div>
+  </body>
+</html>

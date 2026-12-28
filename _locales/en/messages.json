@@ -1,0 +1,287 @@
+{
+  "extensionName": {
+    "message": "FreeAnalysis for Chess.com"
+  },
+  "extensionDescription": {
+    "message": "Free game review for your Chess.com games. Stockfish runs on your device, with no ads and no account."
+  },
+  "openExtension": {
+    "message": "Open FreeAnalysis"
+  },
+  "analyzeButton": {
+    "message": "Free Analysis"
+  },
+  "analyzeUnavailable": {
+    "message": "Analysis not possible"
+  },
+  "reloadPage": {
+    "message": "Please reload the page"
+  },
+  "requestFailed": {
+    "message": "Chess.com responded with status $1."
+  },
+  "recentGames": {
+    "message": "Your recent games"
+  },
+  "username": {
+    "message": "Chess.com username"
+  },
+  "load": {
+    "message": "Load"
+  },
+  "loadingGames": {
+    "message": "Loading games …"
+  },
+  "noGames": {
+    "message": "No games found."
+  },
+  "unknownUser": {
+    "message": "There is no Chess.com user with that name."
+  },
+  "pastePgn": {
+    "message": "Paste a PGN"
+  },
+  "analyze": {
+    "message": "Analyze"
+  },
+  "pgnUnreadable": {
+    "message": "The PGN could not be read: $1"
+  },
+  "pgnWithoutMoves": {
+    "message": "The PGN contains no moves."
+  },
+  "timeClassBullet": {
+    "message": "Bullet"
+  },
+  "timeClassBlitz": {
+    "message": "Blitz"
+  },
+  "timeClassRapid": {
+    "message": "Rapid"
+  },
+  "timeClassDaily": {
+    "message": "Daily"
+  },
+  "creditsLicense": {
+    "message": "Free software under GPL-3.0."
+  },
+  "creditsEngine": {
+    "message": "Engine:"
+  },
+  "creditsIcons": {
+    "message": "Move icons:"
+  },
+  "creditsPieces": {
+    "message": "Pieces:"
+  },
+  "creditsOpenings": {
+    "message": "Openings:"
+  },
+  "white": {
+    "message": "White"
+  },
+  "black": {
+    "message": "Black"
+  },
+  "board": {
+    "message": "Board"
+  },
+  "depth": {
+    "message": "Analysis depth"
+  },
+  "progress": {
+    "message": "Analysis progress"
+  },
+  "presetFast": {
+    "message": "Fast"
+  },
+  "presetStandard": {
+    "message": "Standard"
+  },
+  "presetDeep": {
+    "message": "Deep"
+  },
+  "showBest": {
+    "message": "Show best move"
+  },
+  "leaveVariation": {
+    "message": "Back to the game"
+  },
+  "summary": {
+    "message": "Summary"
+  },
+  "moves": {
+    "message": "Moves"
+  },
+  "accuracy": {
+    "message": "Accuracy"
+  },
+  "goFirst": {
+    "message": "Go to start"
+  },
+  "goPrevious": {
+    "message": "Previous move"
+  },
+  "play": {
+    "message": "Play"
+  },
+  "goNext": {
+    "message": "Next move"
+  },
+  "goLast": {
+    "message": "Go to end"
+  },
+  "flip": {
+    "message": "Flip board"
+  },
+  "startPosition": {
+    "message": "Start"
+  },
+  "chooseGame": {
+    "message": "Choose a game"
+  },
+  "analyzing": {
+    "message": "Analyzing your game"
+  },
+  "analyzingProgress": {
+    "message": "$1 of $2 positions done"
+  },
+  "ready": {
+    "message": "Your review is ready"
+  },
+  "readyHint": {
+    "message": "Step through the game move by move."
+  },
+  "strongestReply": {
+    "message": "Strongest reply: $1"
+  },
+  "gameOver": {
+    "message": "Game over."
+  },
+  "thinking": {
+    "message": "Stockfish is thinking …"
+  },
+  "analysisFailed": {
+    "message": "The analysis failed"
+  },
+  "gameMissing": {
+    "message": "No game loaded"
+  },
+  "gameMissingHint": {
+    "message": "Open a finished game on Chess.com and click “Free Analysis” there, or choose a game here."
+  },
+  "gameEmpty": {
+    "message": "Nothing to analyze"
+  },
+  "gameEmptyHint": {
+    "message": "No moves were played in this game."
+  },
+  "gameUnreadable": {
+    "message": "The game could not be loaded"
+  },
+  "labelBrilliant": {
+    "message": "Brilliant"
+  },
+  "labelGreat": {
+    "message": "Great"
+  },
+  "labelBest": {
+    "message": "Best"
+  },
+  "labelExcellent": {
+    "message": "Excellent"
+  },
+  "labelGood": {
+    "message": "Good"
+  },
+  "labelBook": {
+    "message": "Book"
+  },
+  "labelForced": {
+    "message": "Forced"
+  },
+  "labelInaccuracy": {
+    "message": "Inaccuracy"
+  },
+  "labelMistake": {
+    "message": "Mistake"
+  },
+  "labelMiss": {
+    "message": "Miss"
+  },
+  "labelBlunder": {
+    "message": "Blunder"
+  },
+  "verdictBrilliant": {
+    "message": "$1 is brilliant"
+  },
+  "verdictGreat": {
+    "message": "$1 is a great move"
+  },
+  "verdictBest": {
+    "message": "$1 is the best move"
+  },
+  "verdictExcellent": {
+    "message": "$1 is excellent"
+  },
+  "verdictGood": {
+    "message": "$1 is good"
+  },
+  "verdictBook": {
+    "message": "$1 is a book move"
+  },
+  "verdictForced": {
+    "message": "$1 is forced"
+  },
+  "verdictInaccuracy": {
+    "message": "$1 is an inaccuracy"
+  },
+  "verdictMistake": {
+    "message": "$1 is a mistake"
+  },
+  "verdictMiss": {
+    "message": "$1 is a miss"
+  },
+  "verdictBlunder": {
+    "message": "$1 is a blunder"
+  },
+  "coachAllowsMate": {
+    "message": "This allows mate in $1."
+  },
+  "coachLosesMaterial": {
+    "message": "$1 then wins material."
+  },
+  "coachLosesChance": {
+    "message": "This costs $1% of your winning chances."
+  },
+  "coachMissedMate": {
+    "message": "$1 would have forced mate in $2."
+  },
+  "coachBetter": {
+    "message": "$1 was better."
+  },
+  "coachSlightlyBetter": {
+    "message": "$1 was slightly more precise."
+  },
+  "coachCheckmate": {
+    "message": "Checkmate!"
+  },
+  "coachSacrifice": {
+    "message": "A sacrifice that pays off."
+  },
+  "coachOnlyMove": {
+    "message": "The only move that really works here."
+  },
+  "coachTheory": {
+    "message": "Known opening theory."
+  },
+  "coachForced": {
+    "message": "There was no other legal move."
+  },
+  "coachForcesMate": {
+    "message": "Leads to mate in $1."
+  },
+  "coachAgrees": {
+    "message": "Stockfish would have played the same."
+  }
+}

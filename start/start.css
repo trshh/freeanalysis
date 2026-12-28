@@ -1,0 +1,112 @@
+main {
+  width: min(680px, 100%);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 24px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+}
+
+section {
+  margin-bottom: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+form {
+  display: flex;
+  gap: 10px;
+}
+
+#pgn-form {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+#pgn {
+  resize: vertical;
+}
+
+.status {
+  margin: 10px 0 0;
+  color: var(--muted);
+}
+
+.status:empty {
+  display: none;
+}
+
+.status.is-error {
+  color: var(--danger);
+}
+
+footer,
+footer a {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+ul {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+ul:empty {
+  display: none;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: 12px 1fr auto auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 10px 8px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+}
+
+.game:hover {
+  background: var(--raised);
+}
+
+.game-outcome {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: #8b8987;
+}
+
+.game-outcome.is-win {
+  background: var(--accent);
+}
+
+.game-outcome.is-loss {
+  background: #fa412d;
+}
+
+.game-players {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.game small {
+  color: var(--muted);
+  font-size: 13px;
+}
