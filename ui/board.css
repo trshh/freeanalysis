@@ -2,14 +2,21 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 4px;
-  background: url("../assets/board.svg") center / 100% 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--board-image, url("../assets/board.svg")) center / 100% 100%;
   user-select: none;
   touch-action: none;
 }
 
 .board > * {
   position: absolute;
+}
+
+.board-layer {
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .board-cell {
@@ -22,7 +29,7 @@
 
 .board-highlight {
   background: var(--tint);
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
 .board-hint::after {
@@ -55,10 +62,11 @@
 
 .board-badge img {
   position: absolute;
-  top: -22%;
-  right: -22%;
-  width: 50%;
-  filter: drop-shadow(0 1px 2px #0006);
+  top: -20%;
+  right: -20%;
+  width: 44%;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0005;
 }
 
 .board-badge.at-right img {
@@ -79,13 +87,13 @@
 }
 
 .board-label {
-  font-size: clamp(9px, 1.7vmin, 15px);
+  font-size: clamp(9px, 1.600vmin, 14px);
   font-weight: 700;
-  color: #739552;
+  color: var(--label-on-light, #739552);
 }
 
 .board-label.on-dark {
-  color: #ebecd0;
+  color: var(--label-on-dark, #ebecd0);
 }
 
 .board-label span {
@@ -93,8 +101,8 @@
 }
 
 .board-label .rank {
-  top: 3%;
-  left: 5%;
+  top: 4%;
+  left: 6%;
 }
 
 .board-label .file {
@@ -105,9 +113,10 @@
 .board-promotion {
   z-index: 6;
   width: 12.5%;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 4px 18px #000a;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f5f3f0;
+  box-shadow: 0 8px 28px #0009;
   transform: translateX(calc(var(--x) * 100%));
 }
 

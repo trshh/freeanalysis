@@ -4,19 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>FreeAnalysis</title>
-    <link rel="icon" href="../assets/icons/32.png">
+    <link rel="icon" href="../assets/logo.svg">
     <link rel="stylesheet" href="../ui/theme.css">
     <link rel="stylesheet" href="start.css">
     <script type="module" src="start.js"></script>
   </head>
   <body>
     <main>
-      <h1><img src="../assets/icons/48.png" alt="" width="40" height="40">FreeAnalysis</h1>
+      <h1><img src="../assets/logo.svg" alt="" width="38" height="38">FreeAnalysis</h1>
       <section>
         <h2 data-i18n="recentGames"></h2>
         <form id="player-form">
           <input id="username" class="field" name="username" data-i18n-placeholder="username" data-i18n-label="username" autocomplete="off" spellcheck="false" required>
-          <button class="primary" data-i18n="load"></button>
+          <button class="button is-primary" data-i18n="load"></button>
         </form>
         <p id="player-status" class="status" role="status"></p>
         <ul id="games"></ul>
@@ -24,16 +24,15 @@
       <section>
         <h2 data-i18n="pastePgn"></h2>
         <form id="pgn-form">
-          <textarea id="pgn" class="field" rows="6" placeholder="1. e4 e5 2. Nf3 …" aria-label="PGN" spellcheck="false" required></textarea>
-          <button class="primary" data-i18n="analyze"></button>
+          <textarea id="pgn" class="field" rows="4" placeholder="1. e4 e5 2. Nf3 …" aria-label="PGN" spellcheck="false" required></textarea>
+          <button class="button is-primary" data-i18n="analyze"></button>
         </form>
         <p id="pgn-status" class="status" role="alert"></p>
       </section>
       <footer>
         <span data-i18n="creditsLicense"></span>
         <span data-i18n="creditsEngine"></span> <a href="https://github.com/nmrugg/stockfish.js">Stockfish.js</a>,
-        <span data-i18n="creditsIcons"></span> <a href="https://github.com/WintrCat/wintrchess">WintrChess</a>,
-        <span data-i18n="creditsPieces"></span> Colin M. L. Burnett,
+        <span data-i18n="creditsPieces"></span> <a href="https://github.com/lichess-org/lila/tree/master/public/piece/staunty">Staunty</a>,
         <span data-i18n="creditsOpenings"></span> <a href="https://github.com/lichess-org/chess-openings">lichess-org</a>.
       </footer>
     </main>

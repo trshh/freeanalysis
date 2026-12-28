@@ -9,11 +9,12 @@ import { formatScore, formatShortScore, whiteWinChance } from "../lib/score.js";
 import { loadEvaluations, loadGame, loadSetting, saveEvaluations, saveSetting } from "../lib/storage.js";
 import { buildTimeline, parseUci, terminalScore } from "../lib/timeline.js";
 import { Board } from "../ui/board.js";
-import { byId, classificationIcon, figurine, h, pieceImage } from "../ui/dom.js";
+import { applyBoardTheme } from "../ui/board-theme.js";
+import { byId, classificationIcon, h, pieceImage } from "../ui/dom.js";
 import { EvaluationGraph } from "../ui/graph.js";
 import { describeMove, toSan } from "./coach.js";
 
-const APP_ICON = "../assets/icons/128.png";
+const APP_ICON = "../assets/logo.svg";
 const DEFAULT_PRESET = "standard";
 const LIVE_LIMIT = "depth 24 movetime 10000";
 const LIVE_LINES = 3;
@@ -22,6 +23,7 @@ const AUTOPLAY_INTERVAL_MS = 1100;
 const DISPLAYED_PV_LENGTH = 9;
 const LISTED_ICONS = new Set(["brilliant", "great", "book", "inaccuracy", "mistake", "miss", "blunder"]);
 const IMPROVABLE = new Set(["excellent", "good", "inaccuracy", "mistake", "miss", "blunder"]);
+const KEY_MOMENTS = new Set(["brilliant", "great", "mistake", "miss", "blunder"]);
 const STARTING_PIECES = { p: 8, n: 2, b: 2, r: 2, q: 1 };
 const MATERIAL_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9 };
 const BEST_MOVE_COLOR = CLASSIFICATIONS.best.color;
@@ -109,6 +111,11 @@ function showBestMove() {
   const best = state.evaluations[state.ply - 1].lines[0].pv[0];
   goTo(state.ply - 1);
   extendVariation([best]);
+}
+
+function nextKeyMoment() {
+  const index = state.report?.moves.findIndex((move, ply) => ply >= state.ply && KEY_MOMENTS.has(move.classification)) ?? -1;
+  return index < 0 ? null : index + 1;
 }
 
 function stopAutoplay() {
@@ -218,12 +225,18 @@ function clockFor(color) {
   return formatClock(state.game.clocks[first]);
 }
 
+function playerAvatar({ avatar }, color) {
+  const placeholder = () => h("img", { class: "player-avatar is-piece", src: pieceImage(color, "p"), alt: "" });
+  if (!avatar) return placeholder();
+  return h("img", { class: "player-avatar", src: avatar, alt: "", on: { error: ({ target }) => target.replaceWith(placeholder()) } });
+}
+
 function renderPlayer(container, color) {
   const player = color === "w" ? state.game.white : state.game.black;
   const { missing, opponent, lead } = capturedPieces(color);
   const clock = clockFor(color);
   container.replaceChildren(
-    h("img", { class: "player-avatar", src: player.avatar ?? pieceImage(color, "p"), alt: "" }),
+    playerAvatar(player, color),
     h(
       "div",
       {},
@@ -232,12 +245,12 @@ function renderPlayer(container, color) {
         { class: "player-name" },
         player.title ? h("span", { class: "player-title" }, player.title) : null,
         player.name,
-        player.rating ? h("small", {}, `(${player.rating})`) : null,
+        player.rating ? h("small", {}, player.rating) : null,
       ),
       h(
         "div",
         { class: "player-captures" },
-        missing.map((piece) => h("img", { src: pieceImage(opponent, piece), alt: "" })),
+        missing.map((piece, index) => h("img", { class: index > 0 && missing[index - 1] !== piece && "starts-group", src: pieceImage(opponent, piece), alt: "" })),
         lead > 0 ? h("span", {}, `+${lead}`) : null,
       ),
     ),
@@ -267,7 +280,7 @@ function renderLines(evaluation) {
     const shown = pv.slice(0, DISPLAYED_PV_LENGTH);
     const buttons = shown.map((uci, index) => {
       const move = chess.move(parseUci(uci));
-      return h("button", { type: "button", on: { click: () => extendVariation(shown.slice(0, index + 1)) } }, figurine(move.san));
+      return h("button", { type: "button", on: { click: () => extendVariation(shown.slice(0, index + 1)) } }, move.san);
     });
     return h("div", { class: "line" }, scoreChip(score), buttons);
   });
@@ -276,9 +289,9 @@ function renderLines(evaluation) {
 
 function coachContent(evaluation) {
   if (isInVariation()) {
-    const played = state.variation.map(({ san }) => figurine(san)).join(" ");
+    const played = state.variation.map(({ san }) => san).join(" ");
     const best = evaluation?.lines[0]?.pv[0];
-    const reply = best ? t("strongestReply", figurine(toSan(currentFen(), best))) : t(evaluation ? "gameOver" : "thinking");
+    const reply = best ? t("strongestReply", toSan(currentFen(), best)) : t(evaluation ? "gameOver" : "thinking");
     return { icon: APP_ICON, title: played, text: reply };
   }
   if (state.progress) {
@@ -289,11 +302,12 @@ function coachContent(evaluation) {
     return { icon: APP_ICON, title: t("ready"), text: state.report.opening ?? t("readyHint") };
   }
   const context = moveContext(state.ply - 1);
-  return { icon: classificationIcon(context.move.classification), ...describeMove(context) };
+  return { icon: classificationIcon(context.move.classification), tone: CLASSIFICATIONS[context.move.classification].color, ...describeMove(context) };
 }
 
 function renderCoach(evaluation) {
-  const { icon, title, text } = coachContent(evaluation);
+  const { icon, tone, title, text } = coachContent(evaluation);
+  document.querySelector(".coach").style.setProperty("--tone", tone ?? "transparent");
   byId("coach-icon").src = icon;
   byId("coach-title").textContent = title;
   byId("coach-text").textContent = text;
@@ -304,8 +318,10 @@ function renderCoach(evaluation) {
     chip.textContent = formatScore(evaluation.score);
   }
   const move = currentMove();
-  byId("show-best").disabled = !move || !IMPROVABLE.has(move.classification);
-  byId("show-best").hidden = isInVariation();
+  const canBrowse = !state.progress && !isInVariation();
+  byId("show-best").hidden = !canBrowse || !move || !IMPROVABLE.has(move.classification);
+  byId("next-moment").hidden = !canBrowse || nextKeyMoment() === null;
+  byId("start-over").hidden = !canBrowse || nextKeyMoment() !== null || state.ply === 0;
   byId("leave-variation").hidden = !isInVariation();
 }
 
@@ -336,7 +352,7 @@ function renderMoveList() {
           : {},
         on: { click: () => goTo(index + 1) },
       },
-      figurine(plies[index].san),
+      plies[index].san,
     );
   };
   const rows = Array.from({ length: Math.ceil(slots.length / 2) }, (_, row) =>
@@ -365,7 +381,8 @@ function renderSummary() {
   const accuracy = (color) => {
     const value = report?.accuracy[color];
     const text = value === null || value === undefined ? "–" : value.toFixed(1);
-    return h("span", { class: `accuracy${color === "b" ? " is-black" : ""}` }, text);
+    const { name } = color === "w" ? game.white : game.black;
+    return h("div", { class: `accuracy${color === "w" ? " is-white" : ""}` }, h("span", {}, name), h("strong", {}, text), h("small", {}, t("accuracy")));
   };
   const countButton = (color, classification) => {
     const count = report?.moves.filter((move) => move.color === color && move.classification === classification).length ?? 0;
@@ -386,13 +403,12 @@ function renderSummary() {
       { class: "summary-row", style: { "--count-color": color } },
       h("span", {}, classificationLabel(classification)),
       countButton("w", classification),
-      h("img", { src: classificationIcon(classification), alt: "", width: 22, height: 22 }),
+      h("img", { src: classificationIcon(classification), alt: "", width: 20, height: 20 }),
       countButton("b", classification),
     ),
   );
   byId("summary").replaceChildren(
-    h("div", { class: "summary-row summary-names" }, h("span"), h("span", {}, game.white.name), h("span"), h("span", {}, game.black.name)),
-    h("div", { class: "summary-row summary-accuracy" }, h("span", {}, t("accuracy")), accuracy("w"), h("span"), accuracy("b")),
+    h("div", { class: "accuracies" }, accuracy("w"), accuracy("b")),
     ...rows,
   );
 }
@@ -525,6 +541,8 @@ function bindControls() {
   });
   for (const tab of document.querySelectorAll("[role=tab]")) tab.addEventListener("click", () => selectTab(tab.dataset.tab));
   byId("show-best").addEventListener("click", showBestMove);
+  byId("next-moment").addEventListener("click", () => goTo(nextKeyMoment()));
+  byId("start-over").addEventListener("click", () => goTo(0));
   byId("leave-variation").addEventListener("click", () => goTo(state.ply));
 }
 
@@ -553,6 +571,7 @@ async function start() {
     return;
   }
 
+  await applyBoardTheme(await loadSetting("theme", null));
   state.game = game;
   state.timeline = buildTimeline(game);
   state.flipped = game.orientation === "b";

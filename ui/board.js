@@ -3,7 +3,7 @@ import { classificationIcon, h, pieceImage, svg } from "./dom.js";
 
 const FILES = "abcdefgh";
 const PROMOTION_PIECES = ["q", "n", "r", "b"];
-const SELECTION_TINT = "#f5f682";
+const SELECTION_TINT = "var(--highlight, #f5f682)";
 const ARROW_HEAD = 0.36;
 const ARROW_WIDTH = 0.17;
 
@@ -36,9 +36,9 @@ export class Board {
   #pieces = new Map();
   #selected = null;
   #drag = null;
-  #labels = h("div");
-  #decorations = h("div");
-  #hints = h("div");
+  #labels = h("div", { class: "board-layer" });
+  #decorations = h("div", { class: "board-layer" });
+  #hints = h("div", { class: "board-layer" });
   #arrows = svg("svg", { class: "board-arrows", viewBox: "0 0 8 8" });
   #promotion = null;
 
@@ -46,7 +46,6 @@ export class Board {
     this.#root = root;
     this.#onMove = onMove;
     root.classList.add("board");
-    for (const layer of [this.#labels, this.#decorations, this.#hints]) layer.style.inset = "0";
     root.append(this.#labels, this.#decorations, this.#hints, this.#arrows);
     root.addEventListener("pointerdown", (event) => this.#startDrag(event));
     root.addEventListener("pointermove", (event) => this.#continueDrag(event));
@@ -172,6 +171,9 @@ export class Board {
       svg("polygon", {
         points: points.map((point) => point.join(",")).join(" "),
         fill: arrow.color,
+        stroke: arrow.color,
+        "stroke-width": 0.06,
+        "stroke-linejoin": "round",
         transform: `translate(${from.x + 0.5} ${from.y + 0.5}) rotate(${angle})`,
       }),
     );

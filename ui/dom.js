@@ -1,6 +1,4 @@
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-const FIGURINES = { K: "♚", Q: "♛", R: "♜", B: "♝", N: "♞" };
-const TEXT_PRESENTATION = "\uFE0E";
 
 function assign(element, { dataset, style, on, ...attributes }, children) {
   Object.assign(element.dataset, dataset);
@@ -18,9 +16,12 @@ export const svg = (tag, attributes = {}, ...children) => assign(document.create
 
 export const byId = (id) => document.getElementById(id);
 
-export function figurine(san) {
-  return san.replace(/[KQRBN]/g, (piece) => FIGURINES[piece] + TEXT_PRESENTATION);
+export const classificationIcon = (classification) => `../assets/classifications/${classification}.svg`;
+let customPieces = null;
+
+export function usePieceImages(images) {
+  customPieces = images;
 }
 
-export const classificationIcon = (classification) => `../assets/classifications/${classification}.png`;
-export const pieceImage = (color, piece) => `../assets/pieces/${color}${piece.toUpperCase()}.svg`;
+export const pieceImage = (color, piece) =>
+  customPieces?.[`${color}${piece}`] ?? `../assets/pieces/${color}${piece.toUpperCase()}.svg`;

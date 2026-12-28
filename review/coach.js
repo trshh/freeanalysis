@@ -3,7 +3,6 @@ import { classificationVerdict, t } from "../lib/i18n.js";
 import { captureGain, pieceValue } from "../lib/material.js";
 import { mateDistanceFor } from "../lib/score.js";
 import { parseUci } from "../lib/timeline.js";
-import { figurine } from "../ui/dom.js";
 
 const NOTABLE_MATERIAL = 2;
 const PUNISHABLE = new Set(["inaccuracy", "mistake", "blunder", "miss"]);
@@ -18,13 +17,13 @@ function consequence({ move, after, fenAfter }) {
   const reply = after.lines[0]?.pv[0];
   const materialLost = reply ? captureGain(fenAfter, parseUci(reply)) - pieceValue(move.captured) : 0;
   if (materialLost >= NOTABLE_MATERIAL) {
-    return t("coachLosesMaterial", figurine(toSan(fenAfter, reply)));
+    return t("coachLosesMaterial", toSan(fenAfter, reply));
   }
   return t("coachLosesChance", Math.round(move.loss * 100));
 }
 
 function improvement({ move, before, fenBefore }) {
-  const best = figurine(toSan(fenBefore, before.lines[0].pv[0]));
+  const best = toSan(fenBefore, before.lines[0].pv[0]);
   const missedMate = mateDistanceFor(before.score, move.color);
   return missedMate > 0 ? t("coachMissedMate", best, missedMate) : t("coachBetter", best);
 }
@@ -48,14 +47,14 @@ function explain(context) {
     default:
       return PUNISHABLE.has(move.classification)
         ? `${consequence(context)} ${improvement(context)}`
-        : t("coachSlightlyBetter", figurine(toSan(context.fenBefore, before.lines[0].pv[0])));
+        : t("coachSlightlyBetter", toSan(context.fenBefore, before.lines[0].pv[0]));
   }
 }
 
 export function describeMove(context) {
   const { move } = context;
   return {
-    title: classificationVerdict(move.classification, figurine(move.san)),
+    title: classificationVerdict(move.classification, move.san),
     text: explain(context),
   };
 }

@@ -1,13 +1,14 @@
 import { localizeDocument, t, timeClassLabel } from "../lib/i18n.js";
 import { gameFromPgn } from "../lib/pgn.js";
 import { PRESETS } from "../lib/presets.js";
+import { withProfiles } from "../lib/profiles.js";
 import { loadSetting, saveGame, saveSetting } from "../lib/storage.js";
 import { byId, h } from "../ui/dom.js";
 
 const API_URL = "https://api.chess.com/pub/player";
 const LISTED_GAMES = 25;
 const DRAWS = new Set(["agreed", "repetition", "stalemate", "insufficient", "50move", "timevsinsufficient"]);
-const dateFormat = new Intl.DateTimeFormat("en", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+const dateFormat = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
 async function fetchJson(url) {
   const response = await fetch(url);
@@ -28,18 +29,19 @@ async function fetchRecentGames(username) {
 }
 
 async function openGame(game) {
-  await saveGame(game, Object.keys(PRESETS));
+  await saveGame(await withProfiles(game), Object.keys(PRESETS));
   location.href = `../review/index.html?game=${encodeURIComponent(game.key)}`;
 }
 
-function outcomeClass(result) {
-  if (result === "win") return "is-win";
-  return DRAWS.has(result) ? "" : "is-loss";
+function outcomeOf(result) {
+  if (result === "win") return { label: t("win"), className: "is-win" };
+  return DRAWS.has(result) ? { label: t("draw"), className: "" } : { label: t("loss"), className: "is-loss" };
 }
 
 function renderGame(entry, username) {
   const isWhite = entry.white.username.toLowerCase() === username.toLowerCase();
-  const player = isWhite ? entry.white : entry.black;
+  const [player, opponent] = isWhite ? [entry.white, entry.black] : [entry.black, entry.white];
+  const { label, className } = outcomeOf(player.result);
   const key = `${entry.time_class === "daily" ? "daily" : "live"}-${entry.url.split("/").at(-1)}`;
   return h(
     "li",
@@ -47,10 +49,9 @@ function renderGame(entry, username) {
     h(
       "button",
       { type: "button", class: "game", on: { click: () => openGame(gameFromPgn(entry.pgn, { key, username })) } },
-      h("span", { class: `game-outcome ${outcomeClass(player.result)}` }),
-      h("span", { class: "game-players" }, `${entry.white.username} (${entry.white.rating}) – ${entry.black.username} (${entry.black.rating})`),
-      h("small", {}, timeClassLabel(entry.time_class)),
-      h("small", {}, dateFormat.format(entry.end_time * 1000)),
+      h("span", { class: `game-outcome ${className}` }, label),
+      h("span", { class: `game-opponent${isWhite ? " plays-black" : ""}` }, h("span", {}, opponent.username), h("small", {}, opponent.rating)),
+      h("small", {}, `${timeClassLabel(entry.time_class)} · ${dateFormat.format(entry.end_time * 1000)}`),
     ),
   );
 }
@@ -60,16 +61,20 @@ function setStatus(id, text, isError = false) {
   byId(id).classList.toggle("is-error", isError);
 }
 
+let latestRequest = 0;
+
 async function showGames(username) {
+  const request = ++latestRequest;
   byId("games").replaceChildren();
   setStatus("player-status", t("loadingGames"));
   try {
     const games = await fetchRecentGames(username);
+    if (request !== latestRequest) return;
     byId("games").replaceChildren(...games.map((entry) => renderGame(entry, username)));
     setStatus("player-status", games.length ? "" : t("noGames"));
     await saveSetting("username", username);
   } catch (error) {
-    setStatus("player-status", error.message, true);
+    if (request === latestRequest) setStatus("player-status", error.message, true);
   }
 }
 

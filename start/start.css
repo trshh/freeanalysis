@@ -1,27 +1,33 @@
 main {
-  width: min(680px, 100%);
+  width: min(600px, 100%);
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 56px 20px 40px;
 }
 
 h1 {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 0 24px;
-  font-size: 28px;
+  margin: 0 0 28px;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
 }
 
 section {
   margin-bottom: 16px;
-  padding: 20px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 form {
@@ -39,7 +45,7 @@ form {
 }
 
 .status {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
 }
 
@@ -53,12 +59,18 @@ form {
 
 footer,
 footer a {
-  color: var(--muted);
+  color: #7d7871;
   font-size: 13px;
 }
 
+footer {
+  padding: 8px 22px;
+}
+
 ul {
-  margin: 12px 0 0;
+  display: grid;
+  gap: 2px;
+  margin: 14px -10px -10px;
   padding: 0;
   list-style: none;
 }
@@ -69,13 +81,13 @@ ul:empty {
 
 .game {
   display: grid;
-  grid-template-columns: 12px 1fr auto auto;
+  grid-template-columns: 46px 1fr auto;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   width: 100%;
-  padding: 10px 8px;
+  padding: 9px 10px;
   border: 0;
-  border-top: 1px solid var(--line);
+  border-radius: var(--radius);
   background: none;
   text-align: left;
 }
@@ -85,23 +97,50 @@ ul:empty {
 }
 
 .game-outcome {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: #8b8987;
+  padding: 3px 0;
+  border-radius: 6px;
+  background: #ffffff14;
+  color: #cbc6bf;
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
 }
 
 .game-outcome.is-win {
-  background: var(--accent);
+  background: #81b64c2e;
+  color: #a9d67a;
 }
 
 .game-outcome.is-loss {
-  background: #fa412d;
+  background: #fa412d2b;
+  color: #ff9385;
 }
 
-.game-players {
-  overflow: hidden;
+.game-opponent {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
   font-weight: 600;
+}
+
+.game-opponent::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid #8d877f;
+  border-radius: 50%;
+  background: #1b1a18;
+}
+
+.game-opponent.plays-black::before {
+  border-color: #f5f3f0;
+  background: #f5f3f0;
+}
+
+.game-opponent span {
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -109,4 +148,5 @@ ul:empty {
 .game small {
   color: var(--muted);
   font-size: 13px;
+  font-weight: 400;
 }

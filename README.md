@@ -2,7 +2,7 @@
 
 <img src=".github/free-analysis-button.png" width="560" alt="The Free Analysis button below Game Review on Chess.com, circled in red">
 
-<img src="assets/icons/128.png" width="96" alt="FreeAnalysis logo">
+<img src="assets/logo.svg" width="88" alt="FreeAnalysis logo">
 
 # FreeAnalysis
 
@@ -39,11 +39,12 @@ That's it. Your review opens in a new tab.
 
 | | |
 |---|---|
-| <img src="assets/classifications/brilliant.png" width="28" alt=""> | **Every move rated**, from brilliant to blunder |
-| <img src="assets/classifications/best.png" width="28" alt=""> | **The better move**, shown right on the board |
-| <img src="assets/classifications/excellent.png" width="28" alt=""> | **Accuracy** for both players and an evaluation graph |
-| <img src="assets/classifications/book.png" width="28" alt=""> | **Opening names** |
-| <img src="assets/classifications/great.png" width="28" alt=""> | **Try your own ideas** with live Stockfish on the board |
+| <img src="assets/classifications/brilliant.svg" width="28" alt=""> | **Every move rated**, from brilliant to blunder |
+| <img src="assets/classifications/best.svg" width="28" alt=""> | **The better move**, shown right on the board |
+| <img src="assets/classifications/excellent.svg" width="28" alt=""> | **Accuracy** for both players and an evaluation graph |
+| <img src="assets/classifications/book.svg" width="28" alt=""> | **Opening names** |
+| <img src="assets/classifications/great.svg" width="28" alt=""> | **Try your own ideas** with live Stockfish on the board |
+| <img src="assets/classifications/good.svg" width="28" alt=""> | **Your board and pieces**, copied from your Chess.com settings |
 
 ## FAQ
 
@@ -67,6 +68,6 @@ Not yet, only standard chess.
 
 ## Credits
 
-[Stockfish.js](https://github.com/nmrugg/stockfish.js) · [chess.js](https://github.com/jhlywa/chess.js) · move icons by [WintrChess](https://github.com/WintrCat/wintrchess) · pieces by Colin M. L. Burnett · openings by [lichess-org](https://github.com/lichess-org/chess-openings)
+[Stockfish.js](https://github.com/nmrugg/stockfish.js) · [chess.js](https://github.com/jhlywa/chess.js) · [Staunty](https://github.com/lichess-org/lila/tree/master/public/piece/staunty) pieces by sadsnake1 · [Figtree](https://github.com/erikdkennedy/figtree) font · openings by [lichess-org](https://github.com/lichess-org/chess-openings)
 
-Licensed under [GPL-3.0](LICENSE). Not affiliated with Chess.com.
+Code licensed under [GPL-3.0](LICENSE). The pieces are [CC BY-NC-SA 4.0](assets/pieces/LICENSE). Not affiliated with Chess.com.

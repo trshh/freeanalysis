@@ -1,6 +1,8 @@
 (() => {
   const GAME_PATH = /\/(?:(live|daily)\/)?game\/(?:(live|daily)\/)?(\d+)/;
   const GAME_OVER_SELECTOR = ".game-over-modal-shell-content, .game-review-buttons-component";
+  const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+  const MAGNIFIER_PATH = "M10.500 18a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15ZM21 21l-5.200-5.200";
   const BUTTON_CLASS = "freeanalysis-button";
   const MOUNTS = [
     {
@@ -28,6 +30,8 @@
   const RECHECK_AFTER_GAME_OVER_MS = 3000;
   const RECHECK_WHILE_PLAYING_MS = 30000;
 
+  const PIECES = ["wp", "wn", "wb", "wr", "wq", "wk", "bp", "bn", "bb", "br", "bq", "bk"];
+
   let current = null;
   let syncTimer = null;
 
@@ -48,6 +52,32 @@
     return game.isFinished === true && (game.type ?? "chess") === "chess" && Boolean(game.moveList);
   }
 
+  function readTheme() {
+    const style = getComputedStyle(document.documentElement);
+    const read = (name) => style.getPropertyValue(`--theme-${name}`).trim();
+    const readUrl = (name) => read(name).match(/^url\(["']?(.*?)["']?\)$/)?.[1] || null;
+    const boardImage = readUrl("board-style-image");
+    if (!boardImage) return null;
+
+    const board = document.querySelector("wc-chess-board, chess-board");
+    const isFlatBoard = !board || getComputedStyle(board).backgroundImage.includes(boardImage);
+    return {
+      board: {
+        image: boardImage,
+        labelOnLight: read("board-style-coordinate-color-dark"),
+        labelOnDark: read("board-style-coordinate-color-light"),
+        highlight: read("board-style-highlight-color"),
+      },
+      pieces: isFlatBoard ? Object.fromEntries(PIECES.map((piece) => [piece, readUrl(`piece-set-${piece}`)])) : null,
+      background: { color: read("background-color"), image: readUrl("background-image") },
+    };
+  }
+
+  async function saveTheme() {
+    const theme = readTheme();
+    if (theme) await chrome.storage.local.set({ "setting:theme": theme });
+  }
+
   function isBoardFlipped() {
     return document.querySelector("wc-chess-board, chess-board")?.classList.contains("flipped") ?? false;
   }
@@ -56,6 +86,7 @@
     const { kind, raw } = current;
     button.disabled = true;
     try {
+      await saveTheme();
       const response = await chrome.runtime.sendMessage({
         type: "open-review",
         payload: { kind, raw, flipped: isBoardFlipped() },
@@ -73,9 +104,11 @@
     const button = document.createElement("button");
     button.type = "button";
     button.className = `${BUTTON_CLASS} ${variant}`;
-    const icon = document.createElement("span");
-    icon.className = "freeanalysis-icon";
-    icon.textContent = "★";
+    const icon = document.createElementNS(SVG_NAMESPACE, "svg");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    const lens = document.createElementNS(SVG_NAMESPACE, "path");
+    lens.setAttribute("d", MAGNIFIER_PATH);
+    icon.append(lens);
     const label = document.createElement("span");
     label.textContent = TEXTS.analyze;
     button.append(icon, label);
@@ -134,4 +167,5 @@
   new MutationObserver(scheduleSync).observe(document.body, { childList: true, subtree: true });
   setInterval(scheduleSync, RECHECK_AFTER_GAME_OVER_MS);
   scheduleSync();
+  saveTheme();
 })();

@@ -68,9 +68,6 @@
   "creditsEngine": {
     "message": "Engine:"
   },
-  "creditsIcons": {
-    "message": "Move icons:"
-  },
   "creditsPieces": {
     "message": "Pieces:"
   },
@@ -117,7 +114,7 @@
     "message": "Accuracy"
   },
   "goFirst": {
-    "message": "Go to start"
+    "message": "Back to start"
   },
   "goPrevious": {
     "message": "Previous move"
@@ -283,5 +280,17 @@
   },
   "coachAgrees": {
     "message": "Stockfish would have played the same."
+  },
+  "nextMoment": {
+    "message": "Next key moment"
+  },
+  "win": {
+    "message": "Win"
+  },
+  "loss": {
+    "message": "Loss"
+  },
+  "draw": {
+    "message": "Draw"
   }
 }
