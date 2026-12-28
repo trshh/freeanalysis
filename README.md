@@ -9,7 +9,7 @@ A browser extension that analyzes your finished games with Stockfish.</p>
 
 <p><a href="https://github.com/trshh/freeanalysis/archive/refs/heads/main.zip"><img src=".github/download.png" width="250" alt="Download for free"></a></p>
 
-<p><img src=".github/review-demo.gif" width="860" alt="FreeAnalysis stepping through a game move by move"></p>
+<p><img src=".github/demo-neo.gif" width="860" alt="FreeAnalysis stepping through a game move by move"></p>
 
 </div>
 
