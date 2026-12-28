@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src=".github/free-analysis-button.png" width="560" alt="The Free Analysis button below Game Review on Chess.com, circled in red">
+<p><img src=".github/free-analysis-button.png" width="560" alt="The Free Analysis button below Game Review on Chess.com, circled in red"></p>
 
-<img src="assets/logo.svg" width="88" alt="FreeAnalysis logo">
+<p><img src="assets/logo.svg" width="88" alt="FreeAnalysis logo"></p>
 
 # FreeAnalysis
 
