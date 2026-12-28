@@ -27,6 +27,8 @@ Done. Works in Chrome, Edge and other Chromium browsers.
 1. Finish a game on Chess.com.
 2. Click the blue **Free Analysis** button.
 
+<img src=".github/free-analysis-button.png" width="480" alt="The Free Analysis button below Game Review on Chess.com, circled in red">
+
 That's it. Your review opens in a new tab.
 
 > Want to review an older game? Click the extension icon and enter your username, or paste a PGN.
