@@ -1,6 +1,12 @@
-.freeanalysis-button {
+.freeanalysis-group {
   display: flex;
   flex: none;
+  gap: 8px;
+}
+
+.freeanalysis-button {
+  display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
   gap: 8px;
@@ -18,6 +24,7 @@
   color: #fff;
   font: 800 22px/1.15 "Chess Sans", system-ui, sans-serif;
   text-shadow: 0 1px 0 #0003;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -41,16 +48,52 @@
   filter: drop-shadow(0 1px 0 #0003);
 }
 
-.freeanalysis-button.is-modal {
+.freeanalysis-button.is-lichess {
+  background: linear-gradient(#54514d, #403d3a);
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    inset 0 -1px 0 #252321,
+    0 2px 4px #0003;
+}
+
+.freeanalysis-button.is-lichess:hover {
+  background: linear-gradient(#625e5a, #4c4945);
+}
+
+.freeanalysis-button.is-lichess svg {
+  fill: currentColor;
+  stroke-width: 1;
+}
+
+.freeanalysis-group.is-modal {
+  flex-direction: column;
   align-self: stretch;
   margin: 0 16px;
 }
 
-.freeanalysis-button.is-sidebar {
+.freeanalysis-group.is-modal .freeanalysis-button {
+  flex: none;
+}
+
+.freeanalysis-group.is-modal .is-review + .is-lichess {
+  height: 46px;
+  font-size: 18px;
+}
+
+.freeanalysis-group.is-sidebar {
   margin: 8px 16px;
 }
 
-.freeanalysis-button.is-floating {
+.freeanalysis-group:not(.is-modal) .is-review + .is-lichess {
+  flex: 0 0 56px;
+  padding: 0;
+}
+
+.freeanalysis-group:not(.is-modal) .is-review + .is-lichess:enabled span {
+  display: none;
+}
+
+.freeanalysis-group.is-floating {
   position: fixed;
   right: 24px;
   bottom: 24px;

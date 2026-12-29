@@ -292,5 +292,8 @@
   },
   "draw": {
     "message": "Draw"
+  },
+  "openLichess": {
+    "message": "Open in Lichess"
   }
 }

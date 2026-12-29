@@ -3,6 +3,7 @@ import { buildReport, evaluatePositions } from "../lib/analysis.js";
 import { CLASSIFICATIONS } from "../lib/classification.js";
 import { Engine } from "../lib/engine.js";
 import { classificationLabel, localizeDocument, presetLabel, t } from "../lib/i18n.js";
+import { lichessUrl } from "../lib/lichess.js";
 import { loadOpenings } from "../lib/openings.js";
 import { PRESETS } from "../lib/presets.js";
 import { formatScore, formatShortScore, whiteWinChance } from "../lib/score.js";
@@ -423,8 +424,21 @@ function renderGraph() {
   graph.render({ evaluations: state.evaluations, moves: state.report?.moves, plies: state.timeline.plies });
 }
 
+function renderLichessLink() {
+  const mainLine = state.timeline.plies.map(({ san }) => san);
+  const variation = state.variation.map(({ san }) => san);
+  byId("lichess").href = lichessUrl({
+    startFen: state.game.startFen,
+    sans: isInVariation() ? [...mainLine.slice(0, state.ply), ...variation] : mainLine,
+    ply: state.ply + variation.length,
+    fen: currentFen(),
+    orientation: state.flipped ? "b" : "w",
+  });
+}
+
 function render() {
   renderBoard();
+  renderLichessLink();
   renderPlayer(byId("player-top"), state.flipped ? "w" : "b");
   renderPlayer(byId("player-bottom"), state.flipped ? "b" : "w");
   renderEvaluation();

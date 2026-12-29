@@ -3,7 +3,7 @@
   "default_locale": "en",
   "name": "__MSG_extensionName__",
   "short_name": "FreeAnalysis",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "__MSG_extensionDescription__",
   "minimum_chrome_version": "116",
   "permissions": ["storage"],
@@ -27,6 +27,12 @@
       "js": ["content/chesscom.js"],
       "css": ["content/chesscom.css"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.chess.com/*"],
+      "js": ["content/board-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
     }
   ],
   "content_security_policy": {

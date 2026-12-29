@@ -17,7 +17,7 @@ A browser extension that analyzes your finished games with Stockfish.</p>
 
 Finish a game on Chess.com and click **Free Analysis**. The review opens in a new tab.
 
-<p align="center"><img src=".github/free-analysis-button.png" width="520" alt="The Free Analysis button right below Game Review on Chess.com, circled in red"></p>
+<p align="center"><img src=".github/game-over-buttons.png" width="520" alt="The Free Analysis button right below Game Review on Chess.com, circled in red"></p>
 
 ## Features
 
@@ -26,6 +26,7 @@ Finish a game on Chess.com and click **Free Analysis**. The review opens in a ne
 - Accuracy for both players
 - Evaluation graph and opening names
 - Try your own moves with live Stockfish
+- Opens any position in Lichess with one click
 - Uses your Chess.com board and pieces
 - No ads, no account, no limits
 
